@@ -10,7 +10,7 @@ export async function GET() {
     try {
       // Try database storage first
       files = await DatabaseFileStorage.getAllFiles();
-    } catch (dbError) {
+    } catch {
       console.log('Database storage unavailable, using file storage fallback');
       // Fallback to file-based storage
       const allFiles = await getAllFiles();

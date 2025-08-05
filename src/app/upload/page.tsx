@@ -87,7 +87,7 @@ export default function UploadPage() {
           error: data.error || 'Upload failed',
         });
       }
-    } catch (err) {
+    } catch {
       setResult({
         success: false,
         error: 'Network error occurred',

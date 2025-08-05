@@ -23,13 +23,13 @@ export async function GET(
         fileDoc = result.fileDoc;
         fileBuffer = result.fileBuffer;
       }
-    } catch (dbError) {
+    } catch {
       console.log('Database storage unavailable, trying file storage fallback');
       
       // Fallback to file-based storage
       try {
         fileDoc = await getFileMetadata(filename);
-      } catch (fileError) {
+      } catch {
         console.log('File storage also unavailable');
       }
     }
@@ -71,7 +71,7 @@ export async function GET(
             },
           });
         }
-      } catch (error) {
+      } catch {
         return new NextResponse('Invalid authorization header format', {
           status: 400,
           headers: {
@@ -98,7 +98,7 @@ export async function GET(
       headers.set('Content-Disposition', `attachment; filename="${fileDoc.originalName}"`);
       headers.set('Content-Length', fileBuffer.length.toString());
       
-      return new NextResponse(fileBuffer, {
+      return new NextResponse(new Uint8Array(fileBuffer), {
         headers,
       });
     }

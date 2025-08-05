@@ -1,6 +1,7 @@
 import { getDatabase } from './mongodb';
 import { FileDocument } from '@/types/database';
 import { GridFSBucket, ObjectId } from 'mongodb';
+import { Readable } from 'stream';
 import fs from 'fs/promises';
 import path from 'path';
 
@@ -35,7 +36,6 @@ export class DatabaseFileStorage {
       const bucket = await this.getGridFSBucket();
       
       // Create a readable stream from buffer
-      const { Readable } = require('stream');
       const stream = new Readable();
       stream.push(fileBuffer);
       stream.push(null);

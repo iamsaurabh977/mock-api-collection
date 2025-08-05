@@ -83,7 +83,7 @@ export default function AccessPage() {
           error: errorData.error || `Download failed (${response.status})`,
         });
       }
-    } catch (err) {
+    } catch {
       setResult({
         success: false,
         error: 'Network error occurred',

@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
     try {
       // Try database storage first
       fileId = await DatabaseFileStorage.saveFile(buffer, fileDocument);
-    } catch (dbError) {
+    } catch {
       console.log('Database storage unavailable, using file storage fallback');
       // Fallback to file-based storage
       fileId = await saveFileMetadata({
